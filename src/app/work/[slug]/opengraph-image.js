@@ -29,7 +29,7 @@ export default async function Image({ params }) {
           <div style={{ marginTop: 24, fontSize: 32, maxWidth: 1000, opacity: 0.9 }}>{p.summary.slice(0, 120)}</div>
         </div>
         <div style={{ display: "flex", fontSize: 28 }}>
-          {site.name}, full-stack engineer in {site.city}
+          {`${site.name}, full-stack engineer in ${site.city}`}
         </div>
       </div>
     ),

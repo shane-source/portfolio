@@ -30,7 +30,7 @@ export default function OpengraphImage() {
             Websites and software that help your business grow.
           </div>
           <div style={{ marginTop: 28, fontSize: 32, color: "#94A3B8" }}>
-            Full-stack engineer in {site.city}, {site.country}
+            {`Full-stack engineer in ${site.city}, ${site.country}`}
           </div>
         </div>
         <div style={{ fontSize: 28, color: "#6EE7B7" }}>Websites, web apps, mobile apps and backends</div>
