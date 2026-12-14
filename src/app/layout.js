@@ -6,7 +6,7 @@ import Analytics from "@/components/Analytics";
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
-const title = `Full-Stack Engineer in Nairobi, Kenya | ${site.brand}`;
+const title = `Web Developer in Nairobi, Kenya | ${site.brand}`;
 
 export const metadata = {
   metadataBase: new URL(site.url),

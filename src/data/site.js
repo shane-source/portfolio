@@ -22,7 +22,7 @@ export const site = {
   availability: "Taking on new projects", // shown in the hero. Set to "" to hide it.
   tagline: "Full-stack engineering for businesses in Kenya and beyond",
   description:
-    "Full-stack engineer in Nairobi building websites, web apps, mobile apps and the backends behind them for businesses in Kenya and worldwide.",
+    "Web developer in Nairobi building fast business websites, web apps, Android apps and M-Pesa payments for businesses in Kenya. Get a free quote today.",
 };
 
 /* ---------- 2. Navigation ---------- */
