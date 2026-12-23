@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import RoleFlip from "./RoleFlip";
 import HeroPhoto from "./HeroPhoto";
@@ -22,39 +22,17 @@ function ResumeChip() {
 }
 
 export default function HomeHero() {
-  const { openQuote, dark } = useTheme();
+  const { openQuote } = useTheme();
 
-  // Which role (and photo) is showing. It moves on every few seconds, and also when the cord is pulled.
+  // Which role (and photo) is showing. It moves on every few seconds.
   const [i, setI] = useState(0);
   const timer = useRef(null);
-  const next = useCallback(() => {
-    setI((n) => (n + 1) % hero.roles.length);
-    clearInterval(timer.current);
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      timer.current = setInterval(() => setI((n) => (n + 1) % hero.roles.length), 2800);
-    }
-  }, []);
   useEffect(() => {
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       timer.current = setInterval(() => setI((n) => (n + 1) % hero.roles.length), 2800);
     }
     return () => clearInterval(timer.current);
   }, []);
-
-  // Pulling the cord flips to the next role and photo. (The first second is skipped, when the saved theme loads.)
-  const ready = useRef(false);
-  useEffect(() => {
-    const t = setTimeout(() => (ready.current = true), 1000);
-    return () => clearTimeout(t);
-  }, []);
-  const firstDark = useRef(true);
-  useEffect(() => {
-    if (firstDark.current) {
-      firstDark.current = false;
-      return;
-    }
-    if (ready.current) next();
-  }, [dark, next]);
 
   const photoAlt = `${site.name}, full-stack engineer in ${site.city}`;
 

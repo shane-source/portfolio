@@ -37,7 +37,7 @@ export default function TopNav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-canvas/80 backdrop-blur-md transition-colors duration-500">
-      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-10 lg:pr-28" aria-label="Main">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-10 lg:pr-10" aria-label="Main">
         <Link href="/" className="text-base font-bold tracking-tight lg:hidden">
           {site.name}
         </Link>
@@ -66,6 +66,15 @@ export default function TopNav() {
           )}
           <button
             type="button"
+            onClick={toggle}
+            aria-pressed={dark}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            className="rounded-full border border-line px-4 py-1.5 text-[13px] font-semibold transition hover:border-fg"
+          >
+            {dark ? "Lights on" : "Lights off"}
+          </button>
+          <button
+            type="button"
             onClick={() => openQuote("hire")}
             className="rounded-full bg-[#C9702A] px-4 py-1.5 text-[13px] font-bold text-white transition hover:bg-[#B5621F]"
           >
@@ -76,7 +85,7 @@ export default function TopNav() {
           type="button"
           onClick={toggle}
           aria-pressed={dark}
-          className="ml-auto rounded-full border border-line px-3 py-1 text-xs font-semibold md:hidden"
+          className="ml-auto rounded-full border border-line px-3 py-1 text-xs font-semibold sm:hidden"
         >
           {dark ? "Lights on" : "Lights off"}
         </button>
