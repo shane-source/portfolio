@@ -18,7 +18,7 @@ export default function Faq() {
     <section id="faq" className="section" aria-labelledby="faq-title">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_2fr]">
         <SectionHeader id="faq-title" eyebrow="FAQ" title="Questions business owners often ask." />
-        <div className="border-t border-slate-200">
+        <div className="border-t border-line">
           {faqs.map((f) => (
             <FaqItem key={f.q} {...f} />
           ))}

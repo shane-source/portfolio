@@ -26,13 +26,181 @@ export const site = {
 };
 
 /* ---------- 2. Navigation ---------- */
+// Used by the case-study and service pages.
 export const navLinks = [
-  { label: "Services", href: "/#services" },
   { label: "Work", href: "/#work" },
-  { label: "Engineering", href: "/#engineering" },
-  { label: "Process", href: "/#process" },
+  { label: "My story", href: "/#story" },
   { label: "Pricing", href: "/#pricing" },
   { label: "FAQ", href: "/#faq" },
+];
+
+// Used by the home page. The four door links open that door directly.
+export const homeNav = [
+  { label: "Home", href: "/" },
+  { label: "Web Development", href: "/web-development" },
+  { label: "App Development", href: "/app-development" },
+  { label: "Business Systems", href: "/business-systems" },
+  { label: "Data", href: "/data-dashboards" },
+  { label: "My story", href: "/#story" },
+  { label: "Contact", href: "/#contact" },
+];
+
+/* ---------- 2b. Home page hero ----------
+   `roles` flip one after another on the spiral card. */
+export const hero = {
+  greeting: "Hi, I'm Mutisya Sharon.",
+  tag: "Independent full-stack engineer",
+  roles: ["Full-Stack Engineer", "Web Developer", "Android Developer", "Backend Engineer", "Data Analyst"],
+  photo: "/me-portrait.webp", // background removed, trimmed to a tall portrait
+  // One photo per role, in the same order as `roles`. Each time the notepad flips, the photo changes too.
+  // Put new photos in /public (tall, background removed, about 2:3) and list them here.
+  // For now only two versions of your one photo exist, so they take turns.
+  photos: [
+    "/me-portrait.webp",
+    "/me-portrait-paint.webp",
+    "/me-portrait.webp",
+    "/me-portrait-paint.webp",
+    "/me-portrait.webp",
+  ],
+  photoTag: "My résumé", // the small chip on the photo; it opens your résumé PDF
+  bottomRow: ["Available for work", "Nairobi-based, worldwide", "Scroll to explore"],
+};
+
+/* ---------- 2c. The four doors ----------
+   Each door opens onto a list of what you do and the projects behind it.
+   `projects` are slugs from the projects list. `extras` are smaller items without a case study. */
+export const doors = [
+  {
+    key: "web",
+    slug: "web-development",
+    plate: "Web Development",
+    color: "#2F6CC0",
+    label: "Website",
+    intro: "Business websites, online stores and landing pages, designed and built end to end: from the first sketch to the small details that make customers trust you and buy.",
+    title: "Web Development",
+    tagline: "Fast pages, real checkouts",
+    checklist: [
+      "Business websites and landing pages",
+      "Online stores with M-Pesa checkout",
+      "SEO set up from the first day",
+      "Designed and tested on phones first",
+      "Domain, hosting and launch handled",
+    ],
+    projects: ["glowke-beauty", "hifadhi-inventory"],
+  },
+  {
+    key: "app",
+    slug: "app-development",
+    plate: "App Development",
+    color: "#4A4D66",
+    label: "Android app",
+    intro: "Android apps and the backends behind them, designed and built end to end: from the first screen to M-Pesa payments, secure sign-in and the admin tools your team uses every day.",
+    title: "App Development",
+    tagline: "Native Android, backend included",
+    checklist: [
+      "Native Android apps in Kotlin and Jetpack Compose",
+      "Spring Boot APIs on PostgreSQL",
+      "Secure sign-in with rotating tokens",
+      "M-Pesa STK Push with verified callbacks",
+      "Admin tools for your team",
+    ],
+    projects: ["makao-hub", "fanconnect-kenya", "bikesend"],
+  },
+  {
+    key: "systems",
+    slug: "business-systems",
+    plate: "Business Systems",
+    color: "#8FC6A1",
+    label: "Web system",
+    intro: "Point of sale, inventory and management systems for hotels, shops and schools: software that runs the day-to-day work and gives owners reports they can act on.",
+    title: "Business Systems",
+    tagline: "Software that runs the shop floor",
+    checklist: [
+      "Point of sale and receipts",
+      "Inventory, suppliers and reorder alerts",
+      "Staff roles and permissions",
+      "Subscription plans and billing",
+      "Reports your team will actually read",
+    ],
+    projects: ["hotel-pos", "spare-parts-shop-system", "school-management-system"],
+  },
+  {
+    key: "data",
+    slug: "data-dashboards",
+    plate: "Data & Dashboards",
+    color: "#E0672C",
+    label: "Dashboard",
+    intro: "Data cleaned, analysed and turned into dashboards that answer real business questions: what sells, what it costs and where the next shilling should go.",
+    title: "Data & Dashboards",
+    tagline: "Numbers you can act on",
+    checklist: [
+      "Data cleaning and preparation",
+      "Dashboards in Power BI, Tableau and Looker Studio",
+      "KPI tracking and reporting automation",
+      "Analysis in Python with Pandas and NumPy",
+      "Clear findings for decision makers",
+    ],
+    projects: [],
+    extras: [
+      { name: "Business Sales Dashboard", text: "Found the best-selling products and the categories bringing in the most revenue.", tech: "Power BI, Excel" },
+      { name: "Social Media Campaign Tracker", text: "Tracked click-through rates and return on investment to improve campaigns.", tech: "Looker Studio, SQL" },
+      { name: "Call Center Dashboard", text: "Showed agent workload and resolution times to spot service bottlenecks.", tech: "Power BI" },
+      { name: "Event Feedback Analysis", text: "Cleaned survey data, charted the findings and recommended improvements.", tech: "Python, Pandas" },
+    ],
+  },
+];
+
+/* ---------- 2d. My story (the timeline) ----------
+   Newest first. `year` is the big number shown while that entry is on screen. */
+export const story = [
+  {
+    year: 2026,
+    period: "2026",
+    role: "Techsters Women Fellowship",
+    org: "Data Science and Engineering, Class of 2026",
+    points: ["Selected for a fellowship focused on data science and data engineering."],
+  },
+  {
+    year: 2025,
+    period: "Jul 2025 – Aug 2025",
+    role: "Data Analytics Intern",
+    org: "Future Interns",
+    points: [
+      "Analysed feedback and campaign data and built interactive dashboards.",
+      "Cleaned data and reported KPIs for campaign and event planning.",
+    ],
+  },
+  {
+    year: 2024,
+    period: "2024 – Now",
+    role: "Android Developer",
+    org: "Kocela",
+    points: ["Android development in Kotlin, API integration, debugging and app maintenance."],
+  },
+  {
+    year: 2023,
+    period: "2023 – Now",
+    role: "Freelance full-stack developer",
+    org: "Nairobi, working with clients anywhere",
+    points: [
+      "Web applications for clients, from the first plan to launch.",
+      "Data cleaning, dashboards and reporting automation.",
+    ],
+  },
+  {
+    year: 2022,
+    period: "Apr 2022 – Jul 2022",
+    role: "ICT Intern",
+    org: "Kenya Airports Authority",
+    points: ["Supported IT systems, solved staff issues and helped write technical documentation."],
+  },
+  {
+    year: 2018,
+    period: "2018 – 2022",
+    role: "BSc Applied Computer Science",
+    org: "KCA University",
+    points: ["Information Security and Forensics. Second Class Honours, Upper Division."],
+  },
 ];
 
 /* ---------- 3. Services ---------- */
@@ -205,6 +373,8 @@ export const projects = [
     concept: false,
     badge: "My own product",
     industry: "Housing marketplace",
+    tagline: "Rentals and roommates, without the scams", // short line under the name on the door pages
+    tags: ["Verified listings", "Roommate matching", "M-Pesa payments"],
     clientType: "Own product (not a client project)",
     summary:
       "A Kenya-focused housing platform with verified rental listings, roommate matching and an AI house hunter, built to help people find a home without being scammed.",
@@ -241,6 +411,8 @@ export const projects = [
     concept: false,
     badge: "My own product",
     industry: "Events marketplace",
+    tagline: "Events, stays and transport in one place", // short line under the name on the door pages
+    tags: ["Event pages", "Booking requests", "M-Pesa STK Push"],
     clientType: "Own product (not a client project)",
     summary:
       "An events platform for football, rugby, athletics, concerts and festivals, plus the stays, transport, food and tours around them.",
@@ -274,6 +446,8 @@ export const projects = [
     concept: false,
     badge: "My own product",
     industry: "Hospitality software",
+    tagline: "Orders, kitchen and rooms on one system", // short line under the name on the door pages
+    tags: ["Point of sale", "Kitchen orders", "Stock by outlet"],
     clientType: "Own product (not a client project)",
     summary:
       "A subscription point-of-sale and operations system for Kenyan hotels, restaurants and bars.",
@@ -307,6 +481,8 @@ export const projects = [
     concept: false,
     badge: "My own product",
     industry: "Business software",
+    tagline: "Stock control on a monthly plan", // short line under the name on the door pages
+    tags: ["Stock levels", "Reorder alerts", "Subscriptions"],
     clientType: "Own product (not a client project)",
     summary:
       "A stock and inventory management system that businesses subscribe to, so they always know what they have and what to reorder.",
@@ -334,6 +510,8 @@ export const projects = [
     concept: false,
     badge: "My own product",
     industry: "Retail management",
+    tagline: "Sales, stock and suppliers for parts shops", // short line under the name on the door pages
+    tags: ["Point of sale", "Suppliers", "Profit reports"],
     clientType: "Own product (not a client project)",
     summary:
       "A web system for running a spare parts business: products, stock, sales, suppliers, expenses and reports.",
@@ -365,6 +543,8 @@ export const projects = [
     concept: false,
     badge: "My own product",
     industry: "Education software",
+    tagline: "Fees, classes and reports for Kenyan schools", // short line under the name on the door pages
+    tags: ["Students and classes", "Fee tracking", "M-Pesa Paybill"],
     clientType: "Own product (not a client project)",
     summary:
       "A subscription system for Kenyan primary and secondary schools, designed to be simple to use and good looking.",
@@ -396,6 +576,8 @@ export const projects = [
     concept: false,
     badge: "My own product",
     industry: "E-commerce",
+    tagline: "Skincare and beauty, delivered across Kenya", // short line under the name on the door pages
+    tags: ["Shop filters", "Shades and sizes", "M-Pesa checkout"],
     clientType: "Own product (not a client project)",
     summary:
       "An online beauty and skincare store for Kenya selling skincare, perfumes, hair care and makeup, with M-Pesa checkout and loyalty points.",
@@ -433,6 +615,8 @@ export const projects = [
     concept: false,
     badge: "My own product",
     industry: "Delivery and logistics",
+    tagline: "Package delivery by bicycle, cash on delivery", // short line under the name on the door pages
+    tags: ["Live tracking", "Rider app", "Pay on delivery"],
     clientType: "Own product (not a client project)",
     summary:
       "A bicycle package-delivery app for Nairobi with a customer app, a rider app and an admin dashboard.",

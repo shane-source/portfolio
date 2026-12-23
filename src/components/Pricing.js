@@ -9,7 +9,7 @@ export default function Pricing() {
   const [currency, setCurrency] = useState("KES");
 
   return (
-    <section id="pricing" className="section bg-white" aria-labelledby="pricing-title">
+    <section id="pricing" className="section" aria-labelledby="pricing-title">
       <div className="container-x">
         <SectionHeader
           id="pricing-title"
@@ -20,7 +20,7 @@ export default function Pricing() {
         />
 
         <div className="mt-8 flex justify-center">
-          <div role="group" aria-label="Choose currency" className="inline-flex rounded-full border border-slate-200 bg-slate-50 p-1">
+          <div role="group" aria-label="Choose currency" className="inline-flex rounded-full border border-line bg-surface p-1">
             {["KES", "USD"].map((c) => (
               <button
                 key={c}
@@ -28,7 +28,7 @@ export default function Pricing() {
                 aria-pressed={currency === c}
                 onClick={() => setCurrency(c)}
                 className={`rounded-full px-5 py-2 text-sm font-semibold transition ${
-                  currency === c ? "bg-ink text-white" : "text-slate-600 hover:text-ink"
+                  currency === c ? "bg-fg text-canvas" : "text-muted hover:text-fg"
                 }`}
               >
                 {c === "KES" ? "Kenya (KES)" : "International (USD)"}

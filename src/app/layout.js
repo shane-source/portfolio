@@ -1,10 +1,12 @@
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Figtree, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { site, services, resume } from "@/data/site";
 import Analytics from "@/components/Analytics";
+import ThemeProvider from "@/components/home/ThemeProvider";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
-const body = Instrument_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+// One rounded grotesque for headings and text, plus a mono font for the small labels (dates, tags).
+const display = Figtree({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-mono", display: "swap" });
 
 const title = `Web Developer in Nairobi, Kenya | ${site.brand}`;
 
@@ -99,7 +101,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en-KE" className={`${display.variable} ${body.variable}`}>
+    <html lang="en-KE" className={`${display.variable} ${mono.variable}`}>
       <body>
         <a
           href="#main"
@@ -107,7 +109,7 @@ export default function RootLayout({ children }) {
         >
           Skip to content
         </a>
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
         <Analytics />
         <script
           type="application/ld+json"
