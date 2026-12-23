@@ -29,6 +29,7 @@ module.exports = {
         // "serif" is kept as the class name used across the site, but it now maps to the display font.
         serif: ["var(--font-display)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+        hand: ["var(--font-hand)", "cursive"],
       },
       keyframes: {
         flipin: {
@@ -42,6 +43,10 @@ module.exports = {
         drift: {
           "0%, 100%": { transform: "translate3d(0,0,0)", opacity: "0.25" },
           "50%": { transform: "translate3d(var(--dx), var(--dy), 0)", opacity: "0.8" },
+        },
+        marquee: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
         },
         fadein: {
           from: { opacity: "0" },
@@ -74,6 +79,7 @@ module.exports = {
         pageflip: "pageflip 0.75s cubic-bezier(.5,0,.6,1) both",
         drift: "drift 9s ease-in-out infinite",
         fadein: "fadein 0.6s ease-out both",
+        marquee: "marquee 40s linear infinite",
         tug: "tug 0.6s cubic-bezier(.3,1.6,.5,1)",
         stepin: "stepin 0.6s ease-out both",
         grow: "grow 2.4s ease-out 0.3s both",

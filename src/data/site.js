@@ -52,18 +52,33 @@ export const hero = {
   tag: "Independent full-stack engineer",
   roles: ["Full-Stack Engineer", "Web Developer", "Android Developer", "Backend Engineer", "Data Analyst"],
   photo: "/me-portrait.webp", // background removed, trimmed to a tall portrait
-  // One photo per role, in the same order as `roles`. Each time the notepad flips, the photo changes too.
-  // Put new photos in /public (tall, background removed, about 2:3) and list them here.
-  // For now only two versions of your one photo exist, so they take turns.
-  photos: [
-    "/me-portrait.webp",
-    "/me-portrait-paint.webp",
-    "/me-portrait.webp",
-    "/me-portrait-paint.webp",
-    "/me-portrait.webp",
-  ],
+  // The hero photo stays the same. To make it change with each role, list more photos here (one per role).
+  photos: ["/me-portrait.webp"],
   photoTag: "My résumé", // the small chip on the photo; it opens your résumé PDF
   bottomRow: ["Available for work", "Nairobi-based, worldwide", "Scroll to explore"],
+};
+
+/* ---------- 2b. A note for recruiters ----------
+   Written in your own voice. Everything here is from your résumé: keep it true. */
+export const recruiterNote = {
+  heading: "About me",
+  paragraphs: [
+    "I'm a Full-Stack Software Engineer based in Nairobi, Kenya, passionate about building software that solves real-world problems. I develop complete digital products, from intuitive, responsive user interfaces to scalable backend systems, APIs, and database architectures.",
+    "In 2026, I worked as an Android Developer at Kocela, gaining practical experience in mobile application development and software engineering. Beyond professional experience, I've independently designed and built eight software products, working across different stages of development, including architecture, implementation, authentication, database management, and integrations such as M-Pesa payments.",
+    "My core technology stack includes Kotlin, React, Spring Boot, and PostgreSQL, with additional experience in Python, Power BI, and data analysis. I enjoy understanding how systems work behind the scenes and building solutions that are reliable, secure, and ready to scale.",
+    "I hold a degree in Applied Computer Science from KCA University and continuously challenge myself to learn new technologies, improve my engineering skills, and build better software.",
+  ],
+  signature: "", // add a name here to show a handwritten signature under the note
+  facts: [
+    { label: "Looking for", value: "Full-time roles, contracts or freelance work" },
+    { label: "Where", value: "Remote, hybrid, or on-site in Nairobi" },
+    { label: "Mobile", value: "Kotlin, Jetpack Compose" },
+    { label: "Backend", value: "Java, Spring Boot, REST, JWT, PostgreSQL" },
+    { label: "Web", value: "React, Next.js, Tailwind CSS" },
+    { label: "Also", value: "M-Pesa Daraja, Docker, Supabase, Python, Power BI" },
+    { label: "Education", value: "BSc Applied Computer Science, Second Class Upper" },
+  ],
+  featured: ["makao-hub", "fanconnect-kenya", "glowke-beauty"], // the three projects shown under the doors
 };
 
 /* ---------- 2c. The four doors ----------
@@ -151,16 +166,19 @@ export const doors = [
 ];
 
 /* ---------- 2d. My story (the timeline) ----------
-   Newest first. `year` is the big number shown while that entry is on screen. */
+   Two groups: Experience first, then Education. Newest first inside each group.
+   `type` must be "Experience" or "Education". `year` is the big number shown while that entry is on screen. */
 export const story = [
   {
+    type: "Experience",
     year: 2026,
     period: "2026",
-    role: "Techsters Women Fellowship",
-    org: "Data Science and Engineering, Class of 2026",
-    points: ["Selected for a fellowship focused on data science and data engineering."],
+    role: "Android Developer",
+    org: "Kocela",
+    points: ["Contributed to Android app development in Kotlin, API integration, debugging and app maintenance."],
   },
   {
+    type: "Experience",
     year: 2025,
     period: "Jul 2025 – Aug 2025",
     role: "Data Analytics Intern",
@@ -171,13 +189,7 @@ export const story = [
     ],
   },
   {
-    year: 2024,
-    period: "2024 – Now",
-    role: "Android Developer",
-    org: "Kocela",
-    points: ["Android development in Kotlin, API integration, debugging and app maintenance."],
-  },
-  {
+    type: "Experience",
     year: 2023,
     period: "2023 – Now",
     role: "Freelance full-stack developer",
@@ -188,6 +200,7 @@ export const story = [
     ],
   },
   {
+    type: "Experience",
     year: 2022,
     period: "Apr 2022 – Jul 2022",
     role: "ICT Intern",
@@ -195,6 +208,15 @@ export const story = [
     points: ["Supported IT systems, solved staff issues and helped write technical documentation."],
   },
   {
+    type: "Education",
+    year: 2026,
+    period: "2026",
+    role: "Techsters Women Fellowship",
+    org: "Data Science and Engineering, Class of 2026",
+    points: ["Selected for a fellowship focused on data science and data engineering."],
+  },
+  {
+    type: "Education",
     year: 2018,
     period: "2018 – 2022",
     role: "BSc Applied Computer Science",
@@ -375,6 +397,7 @@ export const projects = [
     industry: "Housing marketplace",
     tagline: "Rentals and roommates, without the scams", // short line under the name on the door pages
     tags: ["Verified listings", "Roommate matching", "M-Pesa payments"],
+    highlights: ["Secure sign-in with RSA-signed JWT, refresh token rotation and rate limiting", "M-Pesa STK Push booking flow with rent and platform fee recorded separately", "Landlord identity and ownership checks, plus a staff admin website"], // engineering points recruiters look for
     clientType: "Own product (not a client project)",
     summary:
       "A Kenya-focused housing platform with verified rental listings, roommate matching and an AI house hunter, built to help people find a home without being scammed.",
@@ -402,7 +425,8 @@ export const projects = [
       { src: "/work/makao-hub/roommate-preferences.webp", alt: "Roommate lifestyle preferences", caption: "Roommate matching" },
       { src: "/work/makao-hub/payment.webp", alt: "M-Pesa payment received and held until move-in", caption: "M-Pesa payment" },
     ],
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "fanconnect-kenya",
@@ -413,6 +437,7 @@ export const projects = [
     industry: "Events marketplace",
     tagline: "Events, stays and transport in one place", // short line under the name on the door pages
     tags: ["Event pages", "Booking requests", "M-Pesa STK Push"],
+    highlights: ["REST API in Spring Boot and a native Android app in Kotlin and Jetpack Compose", "M-Pesa STK Push with callback verification, reconciliation and admin review", "Phone OTP sign-in and integration tests on embedded PostgreSQL"], // engineering points recruiters look for
     clientType: "Own product (not a client project)",
     summary:
       "An events platform for football, rugby, athletics, concerts and festivals, plus the stays, transport, food and tours around them.",
@@ -438,7 +463,8 @@ export const projects = [
       { src: "/work/fanconnect-kenya/booking-request.webp", alt: "Booking request for a stay with dates and guests", caption: "Booking request" },
       { src: "/work/fanconnect-kenya/community.webp", alt: "Fan community feed for events", caption: "Fan community" },
     ],
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "hotel-pos",
@@ -473,7 +499,8 @@ export const projects = [
       { src: "/work/hotel-pos/staff.webp", alt: "Staff accounts with roles and manager PINs", caption: "Staff roles" },
       { src: "/work/hotel-pos/sign-in.webp", alt: "Hotel POS sign-in page", caption: "Sign in" },
     ],
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "hifadhi-inventory",
@@ -502,7 +529,8 @@ export const projects = [
       { src: "/work/hifadhi-inventory/landing.webp", alt: "Hifadhi landing page for Kenyan businesses", caption: "Landing page" },
       { src: "/work/hifadhi-inventory/features.webp", alt: "Hifadhi features: products, stock, point of sale, restock alerts", caption: "Features" },
     ],
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "spare-parts-shop-system",
@@ -535,7 +563,8 @@ export const projects = [
       { src: "/work/spare-parts-shop-system/products.webp", alt: "Parts catalogue with cost, price, stock and status", caption: "Products" },
       { src: "/work/spare-parts-shop-system/inventory.webp", alt: "Inventory with stock value and low and out of stock parts", caption: "Inventory" },
     ],
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "school-management-system",
@@ -568,7 +597,8 @@ export const projects = [
       { src: "/work/school-management-system/billing.webp", alt: "Subscription plans paid through M-Pesa Paybill", caption: "Plans and billing" },
       { src: "/work/school-management-system/sign-in.webp", alt: "Darasa sign-in page", caption: "Sign in" },
     ],
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "glowke-beauty",
@@ -578,6 +608,7 @@ export const projects = [
     industry: "E-commerce",
     tagline: "Skincare and beauty, delivered across Kenya", // short line under the name on the door pages
     tags: ["Shop filters", "Shades and sizes", "M-Pesa checkout"],
+    highlights: ["Product sizes and shades, each with its own price and stock", "M-Pesa STK Push and pay-on-delivery checkout", "Verified-buyer reviews, loyalty points, coupons and delivery zones, run in Docker"], // engineering points recruiters look for
     clientType: "Own product (not a client project)",
     summary:
       "An online beauty and skincare store for Kenya selling skincare, perfumes, hair care and makeup, with M-Pesa checkout and loyalty points.",
@@ -607,7 +638,8 @@ export const projects = [
       { src: "/work/glowke-beauty/shop.webp", alt: "Shop page with category, brand, price and skin type filters", caption: "Shop with filters" },
       { src: "/work/glowke-beauty/product.webp", alt: "Product page with sizes, price and add to bag", caption: "Product page" },
     ],
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "bikesend",
@@ -617,6 +649,7 @@ export const projects = [
     industry: "Delivery and logistics",
     tagline: "Package delivery by bicycle, cash on delivery", // short line under the name on the door pages
     tags: ["Live tracking", "Rider app", "Pay on delivery"],
+    highlights: ["Customer and rider apps in Kotlin", "Live delivery tracking with a delivery PIN", "Admin operations dashboard with riders on a map"], // engineering points recruiters look for
     clientType: "Own product (not a client project)",
     summary:
       "A bicycle package-delivery app for Nairobi with a customer app, a rider app and an admin dashboard.",
@@ -642,7 +675,8 @@ export const projects = [
     desktop: [
       { src: "/work/bikesend/admin-overview.webp", alt: "Admin operations overview with riders map and live deliveries", caption: "Admin operations dashboard" },
     ],
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "kenyan-restaurant",
@@ -665,7 +699,8 @@ export const projects = [
     ],
     tech: ["Next.js", "Tailwind CSS", "WhatsApp link integration"],
     theme: { from: "#7C2D12", to: "#EA580C", accent: "#FED7AA" },
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "property-listings",
@@ -688,7 +723,8 @@ export const projects = [
     ],
     tech: ["Next.js", "Tailwind CSS", "Structured listing data"],
     theme: { from: "#0F3D3E", to: "#0E7C66", accent: "#B7E4D8" },
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "boutique-hotel",
@@ -711,7 +747,8 @@ export const projects = [
     ],
     tech: ["Next.js", "Tailwind CSS", "Booking enquiry form"],
     theme: { from: "#1E3A5F", to: "#2563EB", accent: "#BFDBFE" },
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "clothing-store",
@@ -734,7 +771,8 @@ export const projects = [
     ],
     tech: ["Next.js", "Tailwind CSS", "Payment gateway integration"],
     theme: { from: "#581C87", to: "#C026D3", accent: "#F5D0FE" },
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "construction-company",
@@ -757,7 +795,8 @@ export const projects = [
     ],
     tech: ["Next.js", "Tailwind CSS", "Quote request form"],
     theme: { from: "#1F2937", to: "#D97706", accent: "#FDE68A" },
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
   {
     slug: "professional-services",
@@ -780,7 +819,8 @@ export const projects = [
     ],
     tech: ["Next.js", "Tailwind CSS", "SEO-ready structure"],
     theme: { from: "#111827", to: "#4B5563", accent: "#E5E7EB" },
-    liveUrl: null,
+    liveUrl: null, // link to a live demo, e.g. "https://makaohub.netlify.app" (shows a Live demo button)
+    repoUrl: null, // link to the code on GitHub, e.g. "https://github.com/shane-source/makao-hub" (shows a Code button)
   },
 ];
 
@@ -958,7 +998,7 @@ export const about = {
 export const resume = {
   url: "/Mutisya-Sharon-Resume.pdf",
   experience: [
-    { role: "Android Developer", org: "Kocela", period: "2024 to present", text: "Android app development, API integration, debugging and application maintenance." },
+    { role: "Android Developer", org: "Kocela", period: "2026", text: "Contributed to Android app development, API integration, debugging and application maintenance." },
     { role: "Freelance Web Developer", org: "Nairobi, Kenya", period: "2023 to present", text: "Web applications for clients, plus data cleaning, dashboards and reporting automation." },
     { role: "Data Analytics Intern", org: "Future Interns", period: "Jul to Aug 2025", text: "Dashboards, data cleaning and KPI reporting for campaign and event data." },
     { role: "ICT Intern", org: "Kenya Airports Authority", period: "Apr to Jul 2022", text: "Supported IT systems, resolved staff issues and helped with technical documentation." },

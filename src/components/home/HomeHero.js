@@ -77,7 +77,7 @@ export default function HomeHero() {
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <button
               type="button"
-              onClick={openQuote}
+              onClick={() => openQuote("project")}
               className="group inline-flex items-center gap-4 rounded-full bg-[#202427] py-1.5 pl-6 pr-1.5 text-sm font-semibold text-white shadow-lg transition hover:opacity-90 dark:bg-white dark:text-[#202427]"
             >
               Start a project
@@ -92,6 +92,14 @@ export default function HomeHero() {
               See my work
             </Link>
           </div>
+          {/* for recruiters: open to work and the résumé, right under the buttons */}
+          <p className="mt-7 max-w-md text-[15px] leading-relaxed text-fg/75">
+            Open to full-time roles and freelance work.{" "}
+            <a href={resume.url} target="_blank" rel="noopener" className="font-semibold text-fg underline decoration-[#C9702A] decoration-2 underline-offset-4">
+              Grab my résumé
+            </a>
+            .
+          </p>
         </div>
 
         {/* phones and tablets: the photo sits under the text */}

@@ -79,7 +79,8 @@
   .animate-tug,
   .animate-pageflip,
   .animate-drift,
-  .animate-fadein {
+  .animate-fadein,
+  .animate-marquee {
     animation: none !important;
   }
 }

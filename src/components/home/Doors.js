@@ -73,11 +73,12 @@ export default function Doors() {
   }
 
   // Coming back from a door page: start zoomed into that doorway, pull back out, then close the door.
+  // The note in sessionStorage is only removed once the zoom-out has started. (In development React runs
+  // this effect twice on purpose; removing the note straight away left the screen black.)
   useEffect(() => {
     let key = null;
     try {
       key = sessionStorage.getItem(RETURN_KEY);
-      sessionStorage.removeItem(RETURN_KEY);
     } catch {}
     const i = doors.findIndex((d) => d.key === key);
     if (i < 0) return;
@@ -85,11 +86,33 @@ export default function Doors() {
     setOrigin(originFor(i));
     setPhase({ i, step: "zoomed" });
     const timers = [
-      setTimeout(() => setPhase({ i, step: "unzoom" }), 80),
+      setTimeout(() => {
+        try {
+          sessionStorage.removeItem(RETURN_KEY);
+        } catch {}
+        setPhase({ i, step: "unzoom" });
+      }, 80),
       setTimeout(() => setPhase({ i, step: "closing" }), 1300),
       setTimeout(() => setPhase(null), 2000),
     ];
-    return () => timers.forEach(clearTimeout);
+    return () => {
+      timers.forEach(clearTimeout);
+      setPhase(null);
+    };
+  }, []);
+
+  // Safety net: never leave the screen dark. If we are still on this page 2.5 s after going dark, reset.
+  useEffect(() => {
+    if (!phase || (phase.step !== "zoom" && phase.step !== "zoomed")) return;
+    const t = setTimeout(() => setPhase(null), 2500);
+    return () => clearTimeout(t);
+  }, [phase]);
+
+  // Coming back with the browser's Back button can restore a frozen copy of the page; reset it.
+  useEffect(() => {
+    const onShow = (e) => e.persisted && setPhase(null);
+    window.addEventListener("pageshow", onShow);
+    return () => window.removeEventListener("pageshow", onShow);
   }, []);
 
   const zoomed = phase && (phase.step === "zoom" || phase.step === "zoomed");

@@ -30,7 +30,7 @@ export function useNairobiTime() {
 export default function TopNav() {
   const [open, setOpen] = useState(false);
   const clock = useNairobiTime();
-  const { dark, toggle } = useTheme();
+  const { dark, toggle, openQuote } = useTheme();
   const path = usePathname();
 
   const isActive = (href) => (href === "/" ? path === "/" : !href.includes("#") && path === href);
@@ -58,11 +58,20 @@ export default function TopNav() {
             </li>
           ))}
         </ul>
-        {clock && (
-          <p className="hidden rounded-full border border-line px-4 py-1.5 text-[12px] font-medium text-muted sm:block">
-            Local time <span className="mx-1 font-bold text-fg">{clock.time}</span>·<span className="ml-1">{clock.date}</span>
-          </p>
-        )}
+        <div className="hidden items-center gap-3 sm:flex">
+          {clock && (
+            <p className="hidden rounded-full border border-line px-4 py-1.5 text-[12px] font-medium text-muted xl:block">
+              Local time <span className="mx-1 font-bold text-fg">{clock.time}</span>·<span className="ml-1">{clock.date}</span>
+            </p>
+          )}
+          <button
+            type="button"
+            onClick={() => openQuote("hire")}
+            className="rounded-full bg-[#C9702A] px-4 py-1.5 text-[13px] font-bold text-white transition hover:bg-[#B5621F]"
+          >
+            Hire me
+          </button>
+        </div>
         <button
           type="button"
           onClick={toggle}
@@ -91,6 +100,18 @@ export default function TopNav() {
               </Link>
             </li>
           ))}
+          <li className="px-3 py-3">
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openQuote("hire");
+              }}
+              className="w-full rounded-full bg-[#C9702A] px-4 py-3 font-bold text-white"
+            >
+              Hire me
+            </button>
+          </li>
         </ul>
       )}
     </header>

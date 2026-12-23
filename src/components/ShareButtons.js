@@ -17,7 +17,7 @@ export default function ShareButtons({ url, text }) {
           href={l.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-slate-300 px-4 py-1.5 text-sm hover:border-ink"
+          className="rounded-full border border-line px-4 py-1.5 text-sm font-semibold hover:border-fg"
         >
           {l.label}
         </a>

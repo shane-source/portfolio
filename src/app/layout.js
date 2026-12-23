@@ -1,4 +1,4 @@
-import { Figtree, JetBrains_Mono } from "next/font/google";
+import { Caveat, Figtree, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { site, services, resume } from "@/data/site";
 import Analytics from "@/components/Analytics";
@@ -6,6 +6,7 @@ import ThemeProvider from "@/components/home/ThemeProvider";
 
 // One rounded grotesque for headings and text, plus a mono font for the small labels (dates, tags).
 const display = Figtree({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const hand = Caveat({ subsets: ["latin"], weight: ["600"], variable: "--font-hand", display: "swap" }); // for the handwritten signature
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-mono", display: "swap" });
 
 const title = `Web Developer in Nairobi, Kenya | ${site.brand}`;
@@ -101,7 +102,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en-KE" className={`${display.variable} ${mono.variable}`}>
+    <html lang="en-KE" className={`${display.variable} ${mono.variable} ${hand.variable}`}>
       <body>
         <a
           href="#main"

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { RETURN_KEY } from "./Doors";
+import { ProjectLinks } from "./FeaturedWork";
 
 function initials(name) {
   return name
@@ -103,10 +104,17 @@ function ProjectCard({ p, door, index }) {
             ))}
           </ul>
         )}
+        {p.highlights && (
+          <ul className="mt-5 list-disc space-y-1.5 pl-5 text-[15px] leading-snug text-fg/85 marker:text-[#C9702A]">
+            {p.highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        )}
         {p.slug ? (
-          <Link href={`/work/${p.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-fg/80 hover:text-fg">
-            <span aria-hidden="true">&#9656;</span> Read the full case study
-          </Link>
+          <div className="mt-7">
+            <ProjectLinks p={p} />
+          </div>
         ) : p.tech ? (
           <p className="mt-6 flex items-center gap-2 text-sm font-semibold text-fg/80">
             <span aria-hidden="true">&#9656;</span> Built with {p.tech}
